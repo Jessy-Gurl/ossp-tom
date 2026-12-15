@@ -3030,3 +3030,254 @@
         opacity: 0.12;
     }
 }
+
+
+/* =========================================================
+   CONTAINER 1: FULL FADED PHOTO + CENTERED CONTENT
+========================================================= */
+
+#page-home .home-welcome-section {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* FULL SECTION PHOTO */
+
+#page-home .welcome-photo {
+    position: absolute !important;
+    inset: 0 !important;
+
+    z-index: -1 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#page-home .welcome-photo img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+
+    opacity: 0.38 !important;
+    filter: saturate(0.90) contrast(1.05);
+
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+/* SOFT WHITE FADE OVER THE PHOTO */
+
+#page-home .home-welcome-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.43) 50%,
+        rgba(255, 255, 255, 0.58) 100%
+    );
+}
+
+/* CENTER ALL CONTENT */
+
+#page-home .welcome-inner {
+    position: relative !important;
+    z-index: 2 !important;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+/* WELCOME TEXT */
+
+#page-home .welcome-copy {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 28px !important;
+    text-align: center;
+}
+
+#page-home .welcome-eyebrow {
+    justify-content: center;
+}
+
+#page-home .welcome-title,
+#page-home .welcome-subtitle,
+#page-home .welcome-description {
+    text-align: center;
+}
+
+#page-home .welcome-description {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* SEARCH CONTAINER */
+
+#page-home .home-search-container {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* ACTION BUTTONS */
+
+#page-home .welcome-actions {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 17px auto 0 !important;
+    text-align: left;
+}
+
+/* DECORATIONS */
+
+#page-home .welcome-decoration {
+    z-index: 0 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+
+    #page-home .home-welcome-section {
+        padding: 45px 20px !important;
+    }
+
+    #page-home .welcome-photo img {
+        object-position: center center !important;
+        opacity: 0.30 !important;
+    }
+
+    #page-home .home-welcome-section::before {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(255, 255, 255, 0.48) 50%,
+            rgba(255, 255, 255, 0.62) 100%
+        );
+    }
+
+    #page-home .welcome-inner {
+        width: 100%;
+    }
+
+    #page-home .welcome-copy {
+        margin-bottom: 24px !important;
+    }
+
+    #page-home .welcome-description {
+        max-width: 550px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+
+    #page-home .home-welcome-section {
+        padding: 38px 15px !important;
+    }
+
+    #page-home .welcome-photo img {
+        opacity: 0.26 !important;
+    }
+
+    #page-home .welcome-title {
+        font-size: 32px;
+    }
+}
+
+
+/* =========================================================
+   CONTAINER 3: FULL FADED PHOTO BACKGROUND
+   ACHIEVEMENTS & INNOVATIONS
+========================================================= */
+
+#page-home .home-achievements-section {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #f4f6f9 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.78),
+            rgba(255, 255, 255, 0.78)
+        ),
+        url("../images/sec.jpg") !important;
+
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+}
+
+/* KEEP ACHIEVEMENT CONTENT ABOVE BACKGROUND */
+
+#page-home .home-achievements-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+
+    #page-home .home-achievements-section {
+        background-image:
+            linear-gradient(
+                rgba(255, 255, 255, 0.82),
+                rgba(255, 255, 255, 0.82)
+            ),
+            url("../images/sec.jpg") !important;
+
+        background-position: center center !important;
+        background-size: cover !important;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+
+    #page-home .home-achievements-section {
+        background-image:
+            linear-gradient(
+                rgba(255, 255, 255, 0.85),
+                rgba(255, 255, 255, 0.85)
+            ),
+            url("../images/sec.jpg") !important;
+    }
+}
