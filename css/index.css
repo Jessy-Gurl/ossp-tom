@@ -1,3 +1,4 @@
+
 /* =========================================================
    OSSP-TOM OFFICIAL WEBSITE
    COMPLETE STYLESHEET
@@ -771,6 +772,94 @@ button {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
 }
+
+/* =========================================================
+   DYNAMIC PAGE CONTENT FOUNDATION
+   Allows every page loaded into #mainContent to use its own
+   natural width, height, grid and responsive layout.
+========================================================= */
+
+html,
+body {
+    width: 100%;
+    min-width: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The shared content slot between the banner and footer. */
+#mainContent.site-main,
+#mainContent {
+    display: block;
+    flex: 1 0 auto;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    isolation: isolate;
+}
+
+/* Dynamically loaded page roots should control their own layout. */
+#mainContent > *,
+#mainContent .page-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    box-sizing: border-box;
+}
+
+/* Do not let long content or wide components expand the whole site. */
+#mainContent img,
+#mainContent video,
+#mainContent canvas,
+#mainContent iframe {
+    max-width: 100%;
+}
+
+#mainContent table {
+    max-width: 100%;
+}
+
+/* Visible loading state while js/index.js fetches a page. */
+#mainContent .page-loading {
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    color: var(--gray-500);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Keep the footer after the full natural height of the loaded page. */
+.site-footer {
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    #mainContent,
+    #mainContent.site-main {
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+    }
+}
+
 
 /* =========================================================
    TABLET RESPONSIVENESS

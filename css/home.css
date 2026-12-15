@@ -1,7 +1,7 @@
 
 /* =========================================================
    OSSP-TOM HOMEPAGE
-   THREE-CONTAINER DESIGN
+   FULLY RESPONSIVE THREE-CONTAINER DESIGN
 ========================================================= */
 
 #page-home {
@@ -13,8 +13,15 @@
     --home-muted: #66758a;
     --home-white: #ffffff;
 
+    position: relative;
+    display: block;
     width: 100%;
-    overflow: hidden;
+    max-width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+    overflow: visible !important;
     background: #f4f6f9;
     color: var(--home-text);
     font-family: "Montserrat", Arial, sans-serif;
@@ -35,8 +42,10 @@
 #page-home .home-welcome-section {
     position: relative;
     isolation: isolate;
+    width: 100%;
+    height: auto;
     overflow: hidden;
-    padding: 65px 6%;
+    padding: clamp(35px, 5vw, 75px) clamp(20px, 6%, 100px);
     background:
         radial-gradient(circle at 95% 10%, rgba(9, 63, 125, 0.07), transparent 30%),
         linear-gradient(135deg, #fffefa 0%, #f7f7f3 55%, #f1f4f8 100%);
@@ -46,7 +55,8 @@
 #page-home .welcome-inner {
     position: relative;
     z-index: 2;
-    width: min(100%, 1050px);
+    width: 100%;
+    max-width: 1320px;
     margin: 0 auto;
 }
 
@@ -129,10 +139,13 @@
 }
 
 
-/* SEARCH */
+/* =========================================================
+   LEGISLATIVE SEARCH
+========================================================= */
 
 #page-home .home-search-container {
     position: relative;
+    width: 100%;
     max-width: 900px;
     padding: 22px;
     border: 1px solid #e2e7ed;
@@ -273,7 +286,9 @@
 }
 
 
-/* WELCOME ACTION BUTTONS */
+/* =========================================================
+   WELCOME ACTION BUTTONS
+========================================================= */
 
 #page-home .welcome-actions {
     display: grid;
@@ -384,51 +399,72 @@
 #page-home .home-quick-section {
     position: relative;
     isolation: isolate;
-    min-height: 540px;
+    width: 100%;
+    min-width: 0;
+    min-height: 560px;
+    height: auto;
     display: flex;
     align-items: stretch;
     overflow: hidden;
+
     background-color: #073878;
     background-image: url("../images/bg01.jpg");
     background-repeat: no-repeat;
-    background-position: center left;
+    background-position: center center;
     background-size: cover;
 }
+
+/* PHOTO AND BLUE TRANSITION */
 
 #page-home .quick-photo-overlay {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
+    pointer-events: none;
+
     background: linear-gradient(
         90deg,
         rgba(2, 28, 69, 0) 0%,
-        rgba(2, 28, 69, 0.02) 36%,
-        rgba(2, 39, 91, 0.28) 47%,
-        rgba(2, 39, 91, 0.55) 58%,
-        rgba(2, 39, 91, 0.18) 100%
+        rgba(2, 28, 69, 0) 45%,
+        rgba(2, 39, 91, 0.10) 58%,
+        rgba(2, 39, 91, 0.35) 100%
     );
 }
 
+/* RIGHT BLUE PANEL */
+
 #page-home .quick-blue-panel {
     position: relative;
-    width: 55%;
-    min-height: 540px;
+    z-index: 1;
+
+    width: 44%;
+    min-width: 440px;
+    min-height: 560px;
+    height: auto;
     margin-left: auto;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 55px clamp(25px, 5vw, 75px) 35px;
+
+    padding: 55px clamp(24px, 4.2vw, 68px) 35px;
+
     overflow: hidden;
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-    background:
-        linear-gradient(
-            125deg,
-            rgba(8, 64, 137, 0.92),
-            rgba(3, 39, 94, 0.97) 65%,
-            rgba(4, 34, 82, 0.98)
-        );
-    box-shadow: -25px 0 60px rgba(3, 29, 68, 0.14);
+    border: 0;
+
+    background: linear-gradient(
+        105deg,
+        rgba(8, 64, 137, 0.25) 0%,
+        rgba(8, 64, 137, 0.62) 15%,
+        rgba(5, 53, 117, 0.90) 35%,
+        rgba(3, 39, 94, 0.98) 68%,
+        rgba(4, 34, 82, 1) 100%
+    );
+
+    box-shadow: -25px 0 55px rgba(3, 29, 68, 0.13);
 }
+
+/* DECORATIVE CIRCLE */
 
 #page-home .quick-blue-panel::before {
     content: "";
@@ -437,13 +473,18 @@
     right: -110px;
     width: 350px;
     height: 350px;
+
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50%;
+
     box-shadow:
         0 0 0 25px rgba(255, 255, 255, 0.025),
         0 0 0 55px rgba(255, 255, 255, 0.02);
+
     pointer-events: none;
 }
+
+/* RED BOTTOM ACCENT */
 
 #page-home .quick-blue-panel::after {
     content: "";
@@ -452,15 +493,24 @@
     bottom: 0;
     width: 100%;
     height: 5px;
-    background: linear-gradient(90deg, transparent, #d51f35);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d51f35
+    );
+
+    pointer-events: none;
 }
+
+/* KEEP CONTENT ABOVE DECORATIONS */
 
 #page-home .quick-panel-topline,
 #page-home .quick-panel-heading,
 #page-home .quick-access-grid,
 #page-home .quick-panel-footer {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 #page-home .quick-panel-topline {
@@ -468,6 +518,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 38px;
+
     color: rgba(255, 255, 255, 0.7);
     font-size: 9px;
     font-weight: 800;
@@ -523,30 +574,45 @@
 }
 
 
-/* GLASS CARDS */
+/* =========================================================
+   QUICK ACCESS CLICKABLE CARDS
+========================================================= */
 
 #page-home .quick-access-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 11px;
+    width: 100%;
 }
 
 #page-home .quick-access-card {
     position: relative;
+    z-index: 5;
+
     min-width: 0;
     min-height: 175px;
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
     padding: 17px 14px;
     overflow: hidden;
+
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 13px;
+
     background: rgba(255, 255, 255, 0.15);
     color: white;
+
     text-decoration: none;
+    cursor: pointer;
+
+    pointer-events: auto;
+
     backdrop-filter: blur(11px);
     -webkit-backdrop-filter: blur(11px);
+
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
     transition: 0.25s ease;
 }
@@ -558,16 +624,26 @@
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
 }
 
+#page-home .quick-access-card:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
 #page-home .quick-card-icon {
     width: 43px;
     height: 43px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-bottom: 16px;
+
     border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 11px;
+
     background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
 }
 
 #page-home .quick-card-icon svg {
@@ -582,6 +658,7 @@
     font-size: 11px;
     font-weight: 800;
     line-height: 1.4;
+    pointer-events: none;
 }
 
 #page-home .quick-card-description {
@@ -589,16 +666,21 @@
     color: rgba(255, 255, 255, 0.78);
     font-size: 9px;
     line-height: 1.6;
+    pointer-events: none;
 }
 
 #page-home .quick-card-arrow {
     width: 22px;
     height: 22px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-top: auto;
     padding-top: 10px;
+
+    pointer-events: none;
 }
 
 #page-home .quick-card-arrow svg {
@@ -611,7 +693,9 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
+
     margin-top: 32px;
+
     color: rgba(255, 255, 255, 0.62);
     font-size: 8px;
     font-weight: 800;
@@ -627,21 +711,35 @@
 
 
 /* =========================================================
-   CONTAINER 3: ACHIEVEMENTS
+   CONTAINER 3: ACHIEVEMENTS & INNOVATIONS
 ========================================================= */
 
 #page-home .home-achievements-section {
     position: relative;
-    padding: 65px 6% 45px;
+    isolation: isolate;
+
+    display: block;
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+
+    overflow: visible !important;
+
+    padding: clamp(40px, 5vw, 70px) clamp(20px, 6%, 100px);
+
     background: #f4f6f9;
 }
 
 #page-home .achievements-header {
-    width: min(100%, 1150px);
+    width: 100%;
+    max-width: 1150px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
+
     margin: 0 auto 30px;
 }
 
@@ -677,14 +775,19 @@
 #page-home .achievements-heading-icon {
     width: 58px;
     height: 58px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     flex-shrink: 0;
+
     border: 1px solid #dce4ed;
     border-radius: 16px;
+
     background: white;
     color: var(--home-gold);
+
     box-shadow: 0 6px 18px rgba(9, 47, 104, 0.06);
 }
 
@@ -693,20 +796,35 @@
     height: 31px;
 }
 
+/* FLEXIBLE ACHIEVEMENT GRID */
+
 #page-home .achievements-grid {
-    width: min(100%, 1150px);
+    width: 100%;
+    max-width: 1150px;
+
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 19px;
     margin: 0 auto;
 }
 
 #page-home .achievement-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
     min-width: 0;
+    height: 100%;
+
     overflow: hidden;
+
     border: 1px solid #e2e7ed;
     border-radius: 14px;
+
     background: white;
+
     box-shadow: 0 7px 22px rgba(15, 45, 80, 0.05);
     transition: 0.25s ease;
 }
@@ -718,11 +836,16 @@
 
 #page-home .achievement-image {
     position: relative;
+
     min-height: 175px;
+    flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     overflow: hidden;
+
     color: rgba(255, 255, 255, 0.85);
 }
 
@@ -768,17 +891,22 @@
     top: 14px;
     left: 14px;
     z-index: 2;
+
     padding: 6px 9px;
+
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 5px;
+
     background: rgba(255, 255, 255, 0.13);
     color: white;
+
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 #page-home .achievement-content {
+    flex: 1;
     padding: 19px;
 }
 
@@ -817,11 +945,14 @@
 }
 
 #page-home .achievements-bottom-line {
-    width: min(100%, 1150px);
+    width: 100%;
+    max-width: 1150px;
+
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
+
     margin: 38px auto 0;
 }
 
@@ -852,12 +983,13 @@
     }
 
     #page-home .home-quick-section {
-        min-height: 500px;
+        min-height: 520px;
     }
 
     #page-home .quick-blue-panel {
-        width: 62%;
-        min-height: 500px;
+        width: 50%;
+        min-width: 390px;
+        min-height: 520px;
         padding: 40px 30px;
     }
 
@@ -927,35 +1059,49 @@
         grid-template-columns: 1fr;
     }
 
+    /* PHOTO AREA */
+
     #page-home .home-quick-section {
-        min-height: auto;
+        min-height: 0;
+        height: auto;
+
         display: block;
-        padding-top: 210px;
-        background-position: 35% top;
-        background-size: auto 370px;
+
+        padding-top: 56vw;
+
+        background-position: center top;
+        background-size: 100% auto;
         background-color: #062e6b;
     }
 
     #page-home .quick-photo-overlay {
         background: linear-gradient(
             180deg,
-            rgba(3, 31, 72, 0) 0,
-            rgba(3, 31, 72, 0.05) 130px,
-            rgba(3, 31, 72, 0.7) 205px,
-            rgba(3, 31, 72, 0.95) 255px
+            rgba(3, 31, 72, 0) 0%,
+            rgba(3, 31, 72, 0.02) 48%,
+            rgba(3, 31, 72, 0.48) 78%,
+            rgba(3, 31, 72, 0.92) 100%
         );
     }
 
+    /* BLUE PANEL */
+
     #page-home .quick-blue-panel {
         width: 100%;
+        min-width: 0;
         min-height: 0;
+
         padding: 30px 20px 32px;
-        border-left: 0;
+
+        border: 0;
+
         background: linear-gradient(
             180deg,
-            rgba(5, 53, 117, 0.92),
-            rgba(3, 35, 84, 0.99)
+            rgba(5, 53, 117, 0.86) 0%,
+            rgba(3, 35, 84, 0.98) 24%,
+            rgba(3, 35, 84, 1) 100%
         );
+
         box-shadow: none;
     }
 
@@ -971,6 +1117,8 @@
         font-size: 10px;
     }
 
+    /* STACKED QUICK ACCESS CARDS */
+
     #page-home .quick-access-grid {
         grid-template-columns: 1fr;
         gap: 10px;
@@ -978,11 +1126,15 @@
 
     #page-home .quick-access-card {
         min-height: 105px;
+
         display: grid;
-        grid-template-columns: 48px 1fr 22px;
+
+        grid-template-columns: 48px minmax(0, 1fr) 22px;
         grid-template-rows: auto auto;
+
         align-items: center;
         column-gap: 12px;
+
         padding: 14px;
     }
 
@@ -1018,7 +1170,13 @@
         letter-spacing: 1px;
     }
 
+    /* ACHIEVEMENTS */
+
     #page-home .home-achievements-section {
+        display: block;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         padding: 43px 20px 35px;
     }
 
@@ -1044,11 +1202,19 @@
         gap: 15px;
     }
 
+    #page-home .achievement-card {
+        height: auto;
+    }
+
     #page-home .achievement-image {
         min-height: 155px;
     }
 }
 
+
+/* =========================================================
+   SMALL MOBILE RESPONSIVE
+========================================================= */
 
 @media (max-width: 420px) {
 
@@ -1078,6 +1244,8 @@
     }
 
     #page-home .quick-blue-panel {
+        width: 100%;
+        min-width: 0;
         padding-right: 15px;
         padding-left: 15px;
     }
@@ -1097,5 +1265,569 @@
     #page-home .achievements-bottom-line p {
         font-size: 7px;
         letter-spacing: 0.8px;
+    }
+}
+
+
+/* =========================================================
+   EXTRA WIDE SCREENS
+========================================================= */
+
+@media (min-width: 1600px) {
+
+    #page-home .home-welcome-section,
+    #page-home .home-achievements-section {
+        padding-left: max(6%, calc((100% - 1500px) / 2));
+        padding-right: max(6%, calc((100% - 1500px) / 2));
+    }
+
+    #page-home .home-quick-section {
+        min-height: 620px;
+    }
+
+    #page-home .quick-blue-panel {
+        min-height: 620px;
+    }
+}
+
+
+/* =========================================================
+   IMPORTANT: KEEP ALL HOMEPAGE CONTENT VISIBLE
+========================================================= */
+
+#page-home .home-welcome-section,
+#page-home .home-quick-section,
+#page-home .home-achievements-section {
+    flex-shrink: 0;
+}
+
+#page-home .home-achievements-section,
+#page-home .achievements-grid,
+#page-home .achievements-header {
+    max-height: none !important;
+}
+
+#page-home .quick-photo-overlay {
+    pointer-events: none !important;
+}
+
+#page-home .quick-blue-panel::before,
+#page-home .quick-blue-panel::after {
+    pointer-events: none !important;
+}
+
+#page-home .quick-access-card {
+    pointer-events: auto !important;
+}
+
+
+/* =========================================================
+   OSSP-TOM - HOMEPAGE VISIBILITY & RESPONSIVE FIX
+   FIXES:
+   1. Missing Achievements section
+   2. Missing Quick Access cards
+   3. Parent container clipping
+   4. Fixed-height restrictions
+========================================================= */
+
+/* MAIN CONTENT CONTAINER */
+
+#mainContent {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* HOMEPAGE ROOT */
+
+#page-home {
+    display: block !important;
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+}
+
+/* KEEP ALL THREE SECTIONS IN NORMAL DOCUMENT FLOW */
+
+#page-home .home-welcome-section,
+#page-home .home-quick-section,
+#page-home .home-achievements-section {
+    position: relative !important;
+
+    display: block;
+    width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex-shrink: 0 !important;
+}
+
+/* QUICK ACCESS SECTION */
+
+#page-home .home-quick-section {
+    display: flex !important;
+    align-items: stretch !important;
+
+    min-height: 560px !important;
+    overflow: hidden !important;
+}
+
+/* QUICK ACCESS BLUE PANEL */
+
+#page-home .quick-blue-panel {
+    position: relative !important;
+    z-index: 2 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    height: auto !important;
+    min-height: 560px !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+}
+
+/* FORCE QUICK ACCESS CARDS TO DISPLAY */
+
+#page-home .quick-access-grid {
+    position: relative !important;
+    z-index: 5 !important;
+
+    display: grid !important;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    overflow: visible !important;
+}
+
+#page-home .quick-access-card {
+    position: relative !important;
+    z-index: 6 !important;
+
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+}
+
+/* ACHIEVEMENTS SECTION */
+
+#page-home .home-achievements-section {
+    position: relative !important;
+    z-index: 3 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 65px 6% 50px !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    overflow: visible !important;
+}
+
+/* ACHIEVEMENTS HEADER */
+
+#page-home .achievements-header {
+    display: flex !important;
+
+    width: 100% !important;
+    max-width: 1150px !important;
+
+    margin: 0 auto 30px !important;
+}
+
+/* ACHIEVEMENTS GRID */
+
+#page-home .achievements-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+    width: 100% !important;
+    max-width: 1150px !important;
+
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 0 auto !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    overflow: visible !important;
+}
+
+/* INDIVIDUAL ACHIEVEMENT CARDS */
+
+#page-home .achievement-card {
+    display: flex !important;
+    flex-direction: column !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* BOTTOM DECORATIVE LINE */
+
+#page-home .achievements-bottom-line {
+    display: flex !important;
+
+    width: 100% !important;
+    max-width: 1150px !important;
+
+    margin: 38px auto 0 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+
+    #page-home .quick-blue-panel {
+        width: 50% !important;
+        min-width: 390px !important;
+    }
+
+    #page-home .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    #mainContent {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    #page-home .home-quick-section {
+        display: block !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding-top: 56vw !important;
+    }
+
+    #page-home .quick-blue-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    #page-home .quick-access-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #page-home .quick-access-card {
+        display: grid !important;
+
+        grid-template-columns: 48px minmax(0, 1fr) 22px !important;
+        grid-template-rows: auto auto !important;
+
+        min-height: 105px !important;
+    }
+
+    #page-home .quick-card-icon {
+        grid-column: 1 !important;
+        grid-row: 1 / 3 !important;
+    }
+
+    #page-home .quick-card-title {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+
+    #page-home .quick-card-description {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+    }
+
+    #page-home .quick-card-arrow {
+        grid-column: 3 !important;
+        grid-row: 1 / 3 !important;
+    }
+
+    #page-home .home-achievements-section {
+        display: block !important;
+        padding: 43px 20px 35px !important;
+    }
+
+    #page-home .achievements-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #page-home .achievement-card {
+        width: 100% !important;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+
+    #page-home .achievements-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    #page-home .home-achievements-section {
+        padding: 35px 15px !important;
+    }
+}
+
+/* =========================================================
+   FINAL RESPONSIVE FIX
+   QUICK ACCESS + ACHIEVEMENTS
+========================================================= */
+
+/* GLOBAL HOMEPAGE */
+
+#page-home {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+#mainContent {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* ALL THREE SECTIONS */
+
+#page-home .home-welcome-section,
+#page-home .home-quick-section,
+#page-home .home-achievements-section {
+    height: auto !important;
+    max-height: none !important;
+    flex-shrink: 0 !important;
+}
+
+/* QUICK ACCESS */
+
+#page-home .home-quick-section {
+    min-height: 560px;
+}
+
+#page-home .quick-blue-panel {
+    height: auto !important;
+    min-height: 560px;
+}
+
+#page-home .quick-access-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 10px;
+}
+
+#page-home .quick-access-card {
+    display: flex !important;
+    min-width: 0;
+    min-height: 175px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* ACHIEVEMENTS */
+
+#page-home .home-achievements-section {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 55px 5%;
+}
+
+#page-home .achievements-header {
+    display: flex !important;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto 30px;
+}
+
+#page-home .achievements-grid {
+    display: grid !important;
+    width: 100%;
+    max-width: 1150px;
+    height: auto !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 auto;
+}
+
+#page-home .achievement-card {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+    height: auto !important;
+    max-height: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   TABLET: 701px - 1050px
+========================================================= */
+
+@media (min-width: 701px) and (max-width: 1050px) {
+
+    #page-home .home-quick-section {
+        display: flex !important;
+        min-height: 0 !important;
+        align-items: stretch;
+    }
+
+    #page-home .quick-blue-panel {
+        width: 58% !important;
+        min-width: 0 !important;
+        min-height: 560px !important;
+        padding: 35px 25px !important;
+    }
+
+    #page-home .quick-access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #page-home .quick-access-card {
+        min-height: 135px;
+    }
+
+    #page-home .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* =========================================================
+   MOBILE: 700px AND BELOW
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #page-home .home-quick-section {
+        display: block !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding-top: 56vw;
+        background-position: center top;
+        background-size: 100% auto;
+    }
+
+    #page-home .quick-blue-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 30px 20px !important;
+        background: linear-gradient(
+            180deg,
+            rgba(5, 53, 117, .92),
+            #032354
+        );
+    }
+
+    #page-home .quick-access-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    #page-home .quick-access-card {
+        display: grid !important;
+        grid-template-columns: 48px minmax(0, 1fr) 22px;
+        grid-template-rows: auto auto;
+        min-height: 105px;
+        padding: 14px;
+    }
+
+    #page-home .quick-card-icon {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        margin: 0;
+    }
+
+    #page-home .quick-card-title {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 0 4px;
+    }
+
+    #page-home .quick-card-description {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #page-home .quick-card-arrow {
+        grid-column: 3;
+        grid-row: 1 / 3;
+        margin: 0;
+        padding: 0;
+    }
+
+    #page-home .home-achievements-section {
+        display: block !important;
+        padding: 40px 20px !important;
+        overflow: visible !important;
+    }
+
+    #page-home .achievements-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    #page-home .home-achievements-section {
+        padding: 35px 15px !important;
+    }
+
+    #page-home .quick-blue-panel {
+        padding: 25px 15px !important;
+    }
+
+    #page-home .achievements-grid {
+        grid-template-columns: 1fr !important;
     }
 }

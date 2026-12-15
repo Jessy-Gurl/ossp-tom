@@ -1,51 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/home.css">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
-      content="Official website of the Office of the Secretary to the Sangguniang Panlungsod, Quezon City."
       name="description"
+      content="Official website of the Office of the Secretary to the Sangguniang Panlungsod, Quezon City."
     />
-    <title>
-      OSSP-TOM | Office of the Secretary to the Sangguniang Panlungsod
-    </title>
-    <!-- GOOGLE FONT -->
-    <!-- CSS -->
-    <!-- DEPARTMENT DIRECTORY RESPONSIVE STYLES -->
+    <title>OSSP-TOM | Office of the Secretary to the Sangguniang Panlungsod</title>
+
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/home.css" />
   </head>
+
   <body>
-    <!-- =========================================================
-     GOVERNMENT TOP BAR
-    ========================================================= -->
+    <!-- GOVERNMENT TOP BAR -->
     <div class="government-bar">
       <div class="government-container">
         <div class="government-left">REPUBLIC OF THE PHILIPPINES</div>
         <div class="government-right">
-          <span id="currentDay"> Monday </span>
-          <span class="government-divider"> | </span>
-          <span id="currentDate"> January 1, 2026 </span>
-          <span class="government-divider"> | </span>
-          <span id="currentTime"> 12:00:00 AM </span>
+          <span id="currentDay">Monday</span>
+          <span class="government-divider">|</span>
+          <span id="currentDate">January 1, 2026</span>
+          <span class="government-divider">|</span>
+          <span id="currentTime">12:00:00 AM</span>
         </div>
       </div>
     </div>
 
-    <!-- =========================================================
-     HEADER
-    ========================================================= -->
+    <!-- HEADER -->
     <header class="site-header">
       <div class="header-container">
-        <!-- LEFT LOGO -->
         <div class="header-logo left-logo">
           <a aria-label="OSSP-TOM Home" class="home-link" href="#">
             <img alt="Quezon City Logo" src="images/QC.png" />
           </a>
         </div>
 
-        <!-- CENTER TITLE -->
         <div class="header-title">
           <div class="office-name">
             OFFICE OF THE SECRETARY TO THE SANGGUNIANG PANLUNGSOD
@@ -53,7 +45,6 @@
           <div class="city-name">QUEZON CITY GOVERNMENT</div>
         </div>
 
-        <!-- RIGHT LOGO -->
         <div class="header-logo right-logo">
           <a aria-label="OSSP-TOM" class="home-link" href="#">
             <img alt="OSSP Logo" src="images/ossp_logo.png" />
@@ -62,12 +53,9 @@
       </div>
     </header>
 
-    <!-- =========================================================
-     NAVIGATION
-    ========================================================= -->
+    <!-- NAVIGATION -->
     <nav aria-label="Main Navigation" class="main-navigation">
       <div class="nav-container">
-        <!-- MOBILE MENU BUTTON -->
         <button
           aria-expanded="false"
           aria-label="Open navigation"
@@ -75,23 +63,20 @@
           id="mobileMenuButton"
           type="button"
         >
-          <span> </span>
-          <span> </span>
-          <span> </span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
 
-        <!-- NAVIGATION MENU -->
         <ul class="nav-menu" id="navMenu">
-          <!-- HOME -->
           <li class="nav-item active">
-            <a class="nav-link active" data-page="home" href="#"> HOME </a>
+            <a class="nav-link active" data-page="home" href="#">HOME</a>
           </li>
 
-          <!-- QC CITY COUNCILS -->
           <li class="nav-item dropdown">
             <button aria-expanded="false" class="dropdown-button" type="button">
               QC CITY COUNCILS
-              <span class="dropdown-arrow"> &dtrif; </span>
+              <span class="dropdown-arrow">&dtrif;</span>
             </button>
             <ul class="dropdown-menu">
               <li>
@@ -112,23 +97,20 @@
             </ul>
           </li>
 
-          <!-- ABOUT OSSP -->
           <li class="nav-item">
-            <a class="nav-link" data-page="about" href="#"> ABOUT OSSP </a>
+            <a class="nav-link" data-page="about" href="#">ABOUT OSSP</a>
           </li>
 
-          <!-- LEGISLATIVE RECORDS -->
           <li class="nav-item">
             <a class="nav-link" data-page="legislative" href="#">
               LEGISLATIVE RECORDS
             </a>
           </li>
 
-          <!-- ONLINE SERVICES -->
           <li class="nav-item dropdown">
             <button aria-expanded="false" class="dropdown-button" type="button">
               ONLINE SERVICES
-              <span class="dropdown-arrow"> &dtrif; </span>
+              <span class="dropdown-arrow">&dtrif;</span>
             </button>
             <ul class="dropdown-menu">
               <li>
@@ -154,85 +136,60 @@
             </ul>
           </li>
 
-          <!-- NEWS -->
           <li class="nav-item">
-            <a class="nav-link" data-page="news" href="#"> NEWS </a>
+            <a class="nav-link" data-page="news" href="#">NEWS</a>
           </li>
 
-          <!-- DIRECTORY -->
           <li class="nav-item">
-            <a class="nav-link" data-page="directory" href="#"> DIRECTORY </a>
+            <a class="nav-link" data-page="directory" href="#">DIRECTORY</a>
           </li>
 
-          <!-- FAQ -->
           <li class="nav-item">
-            <a class="nav-link" data-page="faqs" href="#"> FAQs </a>
+            <a class="nav-link" data-page="faqs" href="#">FAQs</a>
           </li>
         </ul>
       </div>
     </nav>
 
-    <!-- =========================================================
-     HOME BANNER CAROUSEL
-    ========================================================= -->
+    <!-- HOME BANNER CAROUSEL -->
     <section
       aria-label="OSSP-TOM Featured Banners"
       class="hero-section"
       id="homeBanner"
     >
       <div class="banner-slider" id="bannerSlider">
-        <!-- BANNER 1 -->
         <div class="banner-slide active">
           <img alt="OSSP-TOM Banner 1" src="images/banner1.png" />
         </div>
-
-        <!-- BANNER 2 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 2" src="images/banner2.png" />
         </div>
-
-        <!-- BANNER 3 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 3" src="images/banner3.jpg" />
         </div>
-
-        <!-- BANNER 4 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 4" src="images/banner4.png" />
         </div>
-
-        <!-- BANNER 5 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 5" src="images/banner5.png" />
         </div>
-
-        <!-- BANNER 6 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 6" src="images/banner6.png" />
         </div>
-
-        <!-- BANNER 7 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 7" src="images/banner7.png" />
         </div>
-
-        <!-- BANNER 8 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 8" src="images/banner8.png" />
         </div>
-
-        <!-- BANNER 9 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 9" src="images/banner9.png" />
         </div>
-
-        <!-- BANNER 10 -->
         <div class="banner-slide">
           <img alt="OSSP-TOM Banner 10" src="images/banner10.png" />
         </div>
       </div>
 
-      <!-- PREVIOUS BUTTON -->
       <button
         aria-label="Previous banner"
         class="slider-button slider-prev"
@@ -242,7 +199,6 @@
         ❮
       </button>
 
-      <!-- NEXT BUTTON -->
       <button
         aria-label="Next banner"
         class="slider-button slider-next"
@@ -252,39 +208,34 @@
         ❯
       </button>
 
-      <!-- SLIDER DOTS -->
       <div class="slider-dots" id="sliderDots"></div>
     </section>
 
-    <!-- =========================================================
-     MAIN PAGE CONTENT
-     Individual page files load here through js/index.js.
-     Header, navigation, footer and chatbot remain outside this area.
-    ========================================================= -->
-    <main id="mainContent" aria-live="polite">
+    <!-- DYNAMIC PAGE CONTENT -->
+    <main id="mainContent" class="site-main" aria-live="polite">
       <div class="page-loading" role="status">Loading homepage...</div>
     </main>
 
-    <!-- =========================================================
-     FOOTER
-    ========================================================= -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="footer-background"></div>
+
       <div class="footer-content">
         <div class="footer-brand">
-          <span class="footer-developed"> Developed by. </span>
+          <span class="footer-developed">Developed by.</span>
           <img
             alt="OSSP Logo"
             class="footer-logo"
             src="images/finalfooter.png"
           />
         </div>
+
         <div class="footer-details">
-          <span> IT.26 </span>
-          <span class="footer-divider"> | </span>
-          <span> ALWAYS AHEAD OF TIME </span>
-          <span class="footer-divider"> | </span>
-          <span> T.O.M ver 1.0 </span>
+          <span>IT.26</span>
+          <span class="footer-divider">|</span>
+          <span>ALWAYS AHEAD OF TIME</span>
+          <span class="footer-divider">|</span>
+          <span>T.O.M ver 1.0</span>
         </div>
       </div>
 
@@ -294,24 +245,19 @@
             &copy; 2026 Office of the Secretary to the Sangguniang Panlungsod,
             Quezon City
           </div>
+
           <div class="footer-links">
-            <a class="footer-nav-link" data-page="privacy" href="#">
-              Privacy
-            </a>
+            <a class="footer-nav-link" data-page="privacy" href="#">Privacy</a>
             <a class="footer-nav-link" data-page="accessibility" href="#">
               Accessibility
             </a>
-            <a class="footer-nav-link" data-page="contact" href="#">
-              Contact
-            </a>
+            <a class="footer-nav-link" data-page="contact" href="#">Contact</a>
           </div>
         </div>
       </div>
     </footer>
 
-    <!-- =========================================================
-     FLOATING OSSP-TOM CHATBOT
-    ========================================================= -->
+    <!-- FLOATING OSSP-TOM CHATBOT -->
     <div class="chatbot-widget" id="chatbotWidget">
       <button
         aria-expanded="false"
@@ -320,8 +266,8 @@
         id="chatbotToggle"
         type="button"
       >
-        <span aria-hidden="true" class="chatbot-toggle-icon"> ✦ </span>
-        <span class="chatbot-toggle-label"> ASK OSSP </span>
+        <span aria-hidden="true" class="chatbot-toggle-icon">✦</span>
+        <span class="chatbot-toggle-label">ASK OSSP</span>
       </button>
 
       <section
@@ -338,6 +284,7 @@
               <p>How can we help you today?</p>
             </div>
           </div>
+
           <button
             aria-label="Close chatbot"
             class="chatbot-close"
@@ -348,7 +295,11 @@
           </button>
         </div>
 
-        <div aria-live="polite" class="chatbot-messages" id="chatbotMessages">
+        <div
+          aria-live="polite"
+          class="chatbot-messages"
+          id="chatbotMessages"
+        >
           <div class="chatbot-message chatbot-message-bot">
             Hello! Welcome to the Office of the Secretary to the Sangguniang
             Panlungsod. How may we assist you?
