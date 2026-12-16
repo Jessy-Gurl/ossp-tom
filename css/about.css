@@ -43,7 +43,7 @@
 
 /* =========================================================
    SECTION 1: ABOUT HERO
-   FULL FADED sec.jpg BACKGROUND
+   FULL FADED legis.jpg BACKGROUND
 ========================================================= */
 
 #page-about .about-hero-section {
@@ -170,17 +170,19 @@
 
 
 /* =========================================================
-   SECTION 2: OFFICE PROFILE
-   FULL PHOTO LAYER WITH BLUE PANEL OVER THE RIGHT SIDE
+   SECTION 2: MISSION AND VISION
+   FULL OFFICE PHOTO WITH BLUE OVERLAY
 ========================================================= */
 
 #page-about .about-profile-section {
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     min-height: 650px;
+    padding: 75px clamp(24px, 6vw, 100px);
     overflow: hidden;
     background: #073878;
 }
@@ -188,7 +190,7 @@
 #page-about .about-profile-photo {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -2;
     overflow: hidden;
     pointer-events: none;
 }
@@ -201,89 +203,45 @@
     object-position: center center;
 }
 
-#page-about .about-profile-panel {
+#page-about .about-profile-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        110deg,
+        rgba(3, 35, 83, 0.88) 0%,
+        rgba(5, 59, 125, 0.82) 50%,
+        rgba(3, 35, 83, 0.91) 100%
+    );
+}
+
+#page-about .about-profile-content {
     position: relative;
     z-index: 1;
-    width: 48%;
-    min-width: 500px;
-    min-height: 650px;
-    height: auto;
-    margin-left: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 55px clamp(28px, 4.5vw, 68px);
-
-    background: linear-gradient(
-        105deg,
-        rgba(8, 64, 137, 0.55) 0%,
-        rgba(8, 64, 137, 0.82) 18%,
-        rgba(5, 53, 117, 0.94) 48%,
-        rgba(3, 39, 94, 0.98) 100%
-    );
-
-    box-shadow: -25px 0 55px rgba(3, 29, 68, 0.13);
-}
-
-#page-about .about-profile-panel::before {
-    content: "";
-    position: absolute;
-    top: -140px;
-    right: -100px;
-    width: 330px;
-    height: 330px;
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 25px rgba(255,255,255,0.025),
-        0 0 0 55px rgba(255,255,255,0.02);
-    pointer-events: none;
-}
-
-#page-about .about-profile-panel::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
     width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, transparent, #d51f35);
-    pointer-events: none;
+    max-width: 1200px;
+    margin: 0 auto;
 }
-
-#page-about .about-panel-topline,
-#page-about .about-profile-heading,
-#page-about .about-profile-description,
-#page-about .about-profile-divider,
-#page-about .about-mission-vision {
-    position: relative;
-    z-index: 2;
-}
-
-
-/* =========================================================
-   PROFILE PANEL CONTENT
-========================================================= */
 
 #page-about .about-panel-topline {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 35px;
-    color: rgba(255,255,255,0.7);
+    margin-bottom: 30px;
+    color: rgba(255,255,255,0.72);
     font-size: 8px;
     font-weight: 800;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.5px;
 }
 
 #page-about .about-panel-topline > span:first-child {
-    color: white;
+    color: #ffffff;
 }
 
 #page-about .about-panel-line {
     width: 35px;
     height: 1px;
-    background: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.5);
 }
 
 #page-about .about-panel-topline > span:last-child {
@@ -291,83 +249,101 @@
     white-space: nowrap;
 }
 
+#page-about .about-profile-heading {
+    max-width: 850px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
 #page-about .about-small-eyebrow {
     display: block;
     margin-bottom: 12px;
-    color: #f3c3c9;
+    color: #f0c6cc;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 #page-about .about-profile-heading h2 {
-    max-width: 600px;
     margin: 0;
     color: #ffffff;
-    font-size: clamp(27px, 3vw, 39px);
+    font-size: clamp(30px, 4vw, 46px);
     font-weight: 900;
     line-height: 1.2;
-    letter-spacing: -0.7px;
+    letter-spacing: -0.8px;
 }
 
 #page-about .about-profile-heading h2 span {
-    display: block;
     color: #f0c6cc;
 }
 
-#page-about .about-profile-description {
-    margin: 18px 0 25px;
-    color: rgba(255,255,255,0.82);
+#page-about .about-profile-heading > p {
+    max-width: 790px;
+    margin: 18px auto 0;
+    color: rgba(255,255,255,0.84);
     font-size: 11px;
     line-height: 1.9;
-    text-align: justify;
-}
-
-#page-about .about-profile-divider {
-    width: 100%;
-    height: 1px;
-    margin-bottom: 22px;
-    background: rgba(255,255,255,0.2);
+    text-align: center;
 }
 
 #page-about .about-mission-vision {
     display: grid;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
 }
 
 #page-about .about-mv-item {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
+    gap: 17px;
+    min-width: 0;
+    min-height: 210px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.23);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    backdrop-filter: blur(5px);
 }
 
 #page-about .about-mv-number {
-    flex: 0 0 37px;
-    width: 37px;
-    height: 37px;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 9px;
-    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.13);
     color: #ffffff;
     font-size: 11px;
     font-weight: 800;
 }
 
-#page-about .about-mv-item h3 {
-    margin: 1px 0 7px;
-    color: #ffffff;
-    font-size: 14px;
+#page-about .about-mv-label {
+    display: block;
+    margin: 2px 0 8px;
+    color: #f0c6cc;
+    font-size: 8px;
     font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+#page-about .about-mv-item h3 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 900;
 }
 
 #page-about .about-mv-item p {
     margin: 0;
-    color: rgba(255,255,255,0.78);
-    font-size: 10px;
-    line-height: 1.8;
+    color: rgba(255,255,255,0.86);
+    font-size: 11px;
+    line-height: 1.9;
+    text-align: left;
 }
 
 
@@ -412,6 +388,7 @@
 
 /* =========================================================
    SECTION 3: LEGAL BASES
+   FADED sec.jpg BACKGROUND
 ========================================================= */
 
 #page-about .about-legal-section {
@@ -502,6 +479,7 @@
 
 /* =========================================================
    SECTION 4: SERVICE PLEDGE
+   legis.jpg BACKGROUND
 ========================================================= */
 
 #page-about .about-service-section {
@@ -509,7 +487,15 @@
     isolation: isolate;
     width: 100%;
     padding: clamp(45px, 5vw, 70px) clamp(20px, 6%, 100px);
-    background: #f4f6f9;
+    background-color: #f4f6f9;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.88),
+            rgba(255,255,255,0.88)
+        ),
+        url("images/legis.jpg");
+    background-position: center;
+    background-size: cover;
 }
 
 #page-about .about-service-grid {
@@ -605,6 +591,7 @@
 
 /* =========================================================
    SECTION 5: DEPARTMENT DIRECTORY
+   office.jpg BACKGROUND
 ========================================================= */
 
 #page-about .about-directory-section {
@@ -618,26 +605,27 @@
             rgba(255,255,255,0.88),
             rgba(255,255,255,0.88)
         ),
-        url("images/sec.jpg");
+        url("images/office.jpg");
     background-position: center;
     background-size: cover;
 }
 
 #page-about .about-directory-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
     width: 100%;
-    max-width: 1150px;
+    max-width: 1050px;
     margin: 0 auto;
 }
 
 #page-about .about-directory-card {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
+    width: 100%;
     min-width: 0;
-    padding: 23px;
+    padding: 25px;
     border: 1px solid #e2e7ed;
     border-radius: 14px;
     background: rgba(255,255,255,0.96);
@@ -650,10 +638,14 @@
     box-shadow: 0 13px 28px rgba(15,45,80,0.11);
 }
 
+#page-about .about-directory-card-reverse {
+    flex-direction: row-reverse;
+}
+
 #page-about .about-directory-photo {
-    flex: 0 0 125px;
-    width: 125px;
-    height: 160px;
+    flex: 0 0 150px;
+    width: 150px;
+    height: 180px;
     overflow: hidden;
     border: 4px solid #edf2f8;
     border-radius: 10px;
@@ -685,7 +677,7 @@
 #page-about .about-directory-info h3 {
     margin: 0 0 7px;
     color: var(--about-navy);
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 900;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -694,7 +686,7 @@
 #page-about .about-directory-position {
     margin: 0;
     color: #315779;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.6;
 }
@@ -710,6 +702,7 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
+    margin-top: 15px;
 }
 
 #page-about .about-contact-list a {
@@ -718,7 +711,7 @@
     gap: 8px;
     min-width: 0;
     color: var(--about-muted);
-    font-size: 9px;
+    font-size: 10px;
     line-height: 1.7;
     overflow-wrap: anywhere;
     transition: color 0.2s ease;
@@ -766,21 +759,23 @@
 
 @media (max-width: 1050px) {
 
-    #page-about .about-profile-panel {
-        width: 58%;
-        min-width: 460px;
-        padding: 45px 35px;
+    #page-about .about-profile-section {
+        min-height: 0;
+    }
+
+    #page-about .about-mv-item {
+        padding: 24px;
     }
 
     #page-about .about-directory-card {
-        gap: 14px;
-        padding: 18px;
+        gap: 18px;
+        padding: 22px;
     }
 
     #page-about .about-directory-photo {
-        flex-basis: 105px;
-        width: 105px;
-        height: 145px;
+        flex-basis: 130px;
+        width: 130px;
+        height: 160px;
     }
 
 }
@@ -817,56 +812,45 @@
         height: 145px;
     }
 
-    /* PROFILE PHOTO AREA */
+    /* MISSION AND VISION */
 
     #page-about .about-profile-section {
-        display: block;
         min-height: 0;
-        padding-top: 56vw;
-        background: #062e6b;
-    }
-
-    #page-about .about-profile-photo {
-        height: 56vw;
-        bottom: auto;
-    }
-
-    #page-about .about-profile-photo img {
-        height: 100%;
-        object-fit: cover;
-        object-position: center center;
-    }
-
-    #page-about .about-profile-panel {
-        width: 100%;
-        min-width: 0;
-        min-height: 0;
-        padding: 32px 22px 38px;
-        background: linear-gradient(
-            180deg,
-            rgba(5,53,117,0.90),
-            rgba(3,35,84,0.99) 35%,
-            #032354 100%
-        );
-        box-shadow: none;
+        padding: 48px 20px;
     }
 
     #page-about .about-panel-topline {
-        margin-bottom: 25px;
+        margin-bottom: 24px;
         font-size: 7px;
+    }
+
+    #page-about .about-profile-heading {
+        margin-bottom: 28px;
     }
 
     #page-about .about-profile-heading h2 {
         font-size: 30px;
     }
 
-    #page-about .about-profile-description {
+    #page-about .about-profile-heading > p {
         font-size: 10px;
     }
 
-    #page-about .about-mv-item p {
-        font-size: 9px;
+    #page-about .about-mission-vision {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
+
+    #page-about .about-mv-item {
+        min-height: 0;
+        padding: 22px;
+    }
+
+    #page-about .about-mv-item p {
+        font-size: 10px;
+    }
+
+    /* OTHER SECTIONS */
 
     #page-about .about-legal-section,
     #page-about .about-service-section,
@@ -885,7 +869,10 @@
     }
 
     #page-about .about-legal-grid,
-    #page-about .about-service-grid,
+    #page-about .about-service-grid {
+        grid-template-columns: 1fr;
+    }
+
     #page-about .about-directory-grid {
         grid-template-columns: 1fr;
     }
@@ -900,6 +887,7 @@
     }
 
     #page-about .about-directory-card {
+        gap: 16px;
         padding: 20px;
     }
 
@@ -907,6 +895,14 @@
         flex-basis: 115px;
         width: 115px;
         height: 150px;
+    }
+
+    #page-about .about-directory-info h3 {
+        font-size: 14px;
+    }
+
+    #page-about .about-contact-list a {
+        font-size: 9px;
     }
 
 }
@@ -933,15 +929,7 @@
     }
 
     #page-about .about-profile-section {
-        padding-top: 58vw;
-    }
-
-    #page-about .about-profile-photo {
-        height: 58vw;
-    }
-
-    #page-about .about-profile-panel {
-        padding: 27px 17px 32px;
+        padding: 40px 16px;
     }
 
     #page-about .about-panel-topline {
@@ -957,7 +945,12 @@
         font-size: 26px;
     }
 
-    #page-about .about-directory-card {
+    #page-about .about-mv-item {
+        padding: 18px;
+    }
+
+    #page-about .about-directory-card,
+    #page-about .about-directory-card-reverse {
         flex-direction: column;
         align-items: center;
         text-align: center;
