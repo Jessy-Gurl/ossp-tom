@@ -1,0 +1,1012 @@
+/* =========================================================
+   OSSP-TOM ABOUT PAGE
+   MATCHING THE HOMEPAGE VISUAL LAYOUT
+========================================================= */
+
+#page-about {
+    --about-navy: #092f68;
+    --about-blue: #0754a0;
+    --about-red: #c92132;
+    --about-gold: #c6a76b;
+    --about-text: #24364d;
+    --about-muted: #66758a;
+
+    position: relative;
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #f4f6f9;
+    color: var(--about-text);
+    font-family: "Montserrat", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+#page-about *,
+#page-about *::before,
+#page-about *::after {
+    box-sizing: border-box;
+}
+
+#page-about img {
+    max-width: 100%;
+}
+
+#page-about a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   SECTION 1: ABOUT HERO
+   FULL FADED sec.jpg BACKGROUND
+========================================================= */
+
+#page-about .about-hero-section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 440px;
+    padding: clamp(55px, 7vw, 100px) 6%;
+    overflow: hidden;
+    text-align: center;
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+#page-about .about-hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#page-about .about-hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.38;
+    filter: saturate(0.9) contrast(1.05);
+}
+
+#page-about .about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0.68),
+        rgba(255,255,255,0.46),
+        rgba(255,255,255,0.68)
+    );
+}
+
+#page-about .about-hero-decoration {
+    position: absolute;
+    top: 30px;
+    right: 5%;
+    width: 200px;
+    height: 200px;
+    color: rgba(8, 54, 108, 0.07);
+    pointer-events: none;
+}
+
+#page-about .about-hero-decoration svg {
+    width: 100%;
+    height: 100%;
+}
+
+#page-about .about-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+#page-about .about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: #315779;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.3px;
+}
+
+#page-about .about-eyebrow span {
+    width: 30px;
+    height: 3px;
+    background: var(--about-red);
+}
+
+#page-about .about-hero-content h1 {
+    margin: 0;
+    color: var(--about-navy);
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+#page-about .about-hero-content h1 span {
+    color: var(--about-red);
+}
+
+#page-about .about-hero-content h2 {
+    margin: 13px 0 17px;
+    color: #315779;
+    font-size: clamp(15px, 2vw, 21px);
+    font-weight: 700;
+}
+
+#page-about .about-hero-content > p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #596a7e;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+#page-about .about-hero-line {
+    width: 55px;
+    height: 3px;
+    margin: 25px auto 0;
+    background: var(--about-red);
+}
+
+
+/* =========================================================
+   SECTION 2: OFFICE PROFILE
+   FULL PHOTO LAYER WITH BLUE PANEL OVER THE RIGHT SIDE
+========================================================= */
+
+#page-about .about-profile-section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 650px;
+    overflow: hidden;
+    background: #073878;
+}
+
+#page-about .about-profile-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#page-about .about-profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+#page-about .about-profile-panel {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    min-width: 500px;
+    min-height: 650px;
+    height: auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px clamp(28px, 4.5vw, 68px);
+
+    background: linear-gradient(
+        105deg,
+        rgba(8, 64, 137, 0.55) 0%,
+        rgba(8, 64, 137, 0.82) 18%,
+        rgba(5, 53, 117, 0.94) 48%,
+        rgba(3, 39, 94, 0.98) 100%
+    );
+
+    box-shadow: -25px 0 55px rgba(3, 29, 68, 0.13);
+}
+
+#page-about .about-profile-panel::before {
+    content: "";
+    position: absolute;
+    top: -140px;
+    right: -100px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255,255,255,0.025),
+        0 0 0 55px rgba(255,255,255,0.02);
+    pointer-events: none;
+}
+
+#page-about .about-profile-panel::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, #d51f35);
+    pointer-events: none;
+}
+
+#page-about .about-panel-topline,
+#page-about .about-profile-heading,
+#page-about .about-profile-description,
+#page-about .about-profile-divider,
+#page-about .about-mission-vision {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   PROFILE PANEL CONTENT
+========================================================= */
+
+#page-about .about-panel-topline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    color: rgba(255,255,255,0.7);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+#page-about .about-panel-topline > span:first-child {
+    color: white;
+}
+
+#page-about .about-panel-line {
+    width: 35px;
+    height: 1px;
+    background: rgba(255,255,255,0.45);
+}
+
+#page-about .about-panel-topline > span:last-child {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+#page-about .about-small-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #f3c3c9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#page-about .about-profile-heading h2 {
+    max-width: 600px;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(27px, 3vw, 39px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+}
+
+#page-about .about-profile-heading h2 span {
+    display: block;
+    color: #f0c6cc;
+}
+
+#page-about .about-profile-description {
+    margin: 18px 0 25px;
+    color: rgba(255,255,255,0.82);
+    font-size: 11px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+#page-about .about-profile-divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 22px;
+    background: rgba(255,255,255,0.2);
+}
+
+#page-about .about-mission-vision {
+    display: grid;
+    gap: 20px;
+}
+
+#page-about .about-mv-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+#page-about .about-mv-number {
+    flex: 0 0 37px;
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 9px;
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#page-about .about-mv-item h3 {
+    margin: 1px 0 7px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#page-about .about-mv-item p {
+    margin: 0;
+    color: rgba(255,255,255,0.78);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SHARED SECTION HEADINGS
+========================================================= */
+
+#page-about .about-section-heading,
+#page-about .about-service-header {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+#page-about .about-section-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--about-red);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+#page-about .about-section-heading h2,
+#page-about .about-service-header h2 {
+    margin: 0;
+    color: var(--about-navy);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.7px;
+}
+
+#page-about .about-section-heading p,
+#page-about .about-service-header > p {
+    max-width: 680px;
+    margin: 12px auto 0;
+    color: var(--about-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SECTION 3: LEGAL BASES
+========================================================= */
+
+#page-about .about-legal-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: clamp(45px, 5vw, 70px) clamp(20px, 6%, 100px);
+    background-color: #f4f6f9;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.84),
+            rgba(255,255,255,0.84)
+        ),
+        url("images/sec.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+#page-about .about-legal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+#page-about .about-legal-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    min-width: 0;
+    min-height: 150px;
+    padding: 25px;
+    border: 1px solid #e2e7ed;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 7px 22px rgba(15,45,80,0.05);
+    transition: 0.25s ease;
+}
+
+#page-about .about-legal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(15,45,80,0.1);
+}
+
+#page-about .about-legal-icon {
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #edf3fa;
+    color: var(--about-navy);
+}
+
+#page-about .about-legal-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+#page-about .about-legal-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--about-red);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+#page-about .about-legal-card h3 {
+    margin: 0 0 8px;
+    color: var(--about-navy);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+#page-about .about-legal-card p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SECTION 4: SERVICE PLEDGE
+========================================================= */
+
+#page-about .about-service-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: clamp(45px, 5vw, 70px) clamp(20px, 6%, 100px);
+    background: #f4f6f9;
+}
+
+#page-about .about-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+#page-about .about-service-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e7ed;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 7px 22px rgba(15,45,80,0.045);
+    transition: 0.25s ease;
+}
+
+#page-about .about-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(15,45,80,0.09);
+}
+
+#page-about .about-service-number {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--about-navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+#page-about .about-service-card:nth-child(even) .about-service-number {
+    background: var(--about-red);
+}
+
+#page-about .about-service-card h3 {
+    margin: 1px 0 8px;
+    color: var(--about-navy);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+#page-about .about-service-card p {
+    margin: 0;
+    color: var(--about-muted);
+    font-size: 10px;
+    line-height: 1.85;
+    text-align: justify;
+}
+
+#page-about .about-service-closing {
+    position: relative;
+    max-width: 950px;
+    margin: 30px auto 0;
+    padding: 25px 35px;
+    border-left: 4px solid var(--about-gold);
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 7px 22px rgba(15,45,80,0.045);
+    text-align: center;
+}
+
+#page-about .about-closing-mark {
+    display: block;
+    height: 28px;
+    color: var(--about-gold);
+    font-family: Georgia, serif;
+    font-size: 43px;
+    line-height: 1;
+}
+
+#page-about .about-service-closing p {
+    margin: 8px 0 0;
+    color: var(--about-navy);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   SECTION 5: DEPARTMENT DIRECTORY
+========================================================= */
+
+#page-about .about-directory-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: clamp(45px, 5vw, 70px) clamp(20px, 6%, 100px);
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.88),
+            rgba(255,255,255,0.88)
+        ),
+        url("images/sec.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+#page-about .about-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+#page-about .about-directory-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e2e7ed;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 7px 22px rgba(15,45,80,0.06);
+    transition: 0.25s ease;
+}
+
+#page-about .about-directory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(15,45,80,0.11);
+}
+
+#page-about .about-directory-photo {
+    flex: 0 0 125px;
+    width: 125px;
+    height: 160px;
+    overflow: hidden;
+    border: 4px solid #edf2f8;
+    border-radius: 10px;
+    background: #edf2f8;
+}
+
+#page-about .about-directory-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+#page-about .about-directory-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#page-about .about-directory-tag {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: var(--about-red);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+#page-about .about-directory-info h3 {
+    margin: 0 0 7px;
+    color: var(--about-navy);
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#page-about .about-directory-position {
+    margin: 0;
+    color: #315779;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+#page-about .about-directory-role {
+    margin: 3px 0 14px;
+    color: var(--about-muted);
+    font-size: 10px;
+    font-style: italic;
+}
+
+#page-about .about-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#page-about .about-contact-list a {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    color: var(--about-muted);
+    font-size: 9px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+#page-about .about-contact-list a:hover {
+    color: var(--about-blue);
+}
+
+#page-about .about-contact-icon {
+    flex: 0 0 15px;
+    color: var(--about-blue);
+    font-size: 12px;
+}
+
+#page-about .about-bottom-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 1150px;
+    margin: 38px auto 0;
+}
+
+#page-about .about-bottom-line span {
+    width: 50px;
+    height: 1px;
+    background: #cbd5e1;
+}
+
+#page-about .about-bottom-line p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    #page-about .about-profile-panel {
+        width: 58%;
+        min-width: 460px;
+        padding: 45px 35px;
+    }
+
+    #page-about .about-directory-card {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    #page-about .about-directory-photo {
+        flex-basis: 105px;
+        width: 105px;
+        height: 145px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #page-about .about-hero-section {
+        min-height: 380px;
+        padding: 55px 20px;
+    }
+
+    #page-about .about-hero-content h1 {
+        font-size: 39px;
+    }
+
+    #page-about .about-hero-content h2 {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #page-about .about-hero-content > p {
+        font-size: 11px;
+    }
+
+    #page-about .about-hero-decoration {
+        top: 10px;
+        right: -45px;
+        width: 145px;
+        height: 145px;
+    }
+
+    /* PROFILE PHOTO AREA */
+
+    #page-about .about-profile-section {
+        display: block;
+        min-height: 0;
+        padding-top: 56vw;
+        background: #062e6b;
+    }
+
+    #page-about .about-profile-photo {
+        height: 56vw;
+        bottom: auto;
+    }
+
+    #page-about .about-profile-photo img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    #page-about .about-profile-panel {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 32px 22px 38px;
+        background: linear-gradient(
+            180deg,
+            rgba(5,53,117,0.90),
+            rgba(3,35,84,0.99) 35%,
+            #032354 100%
+        );
+        box-shadow: none;
+    }
+
+    #page-about .about-panel-topline {
+        margin-bottom: 25px;
+        font-size: 7px;
+    }
+
+    #page-about .about-profile-heading h2 {
+        font-size: 30px;
+    }
+
+    #page-about .about-profile-description {
+        font-size: 10px;
+    }
+
+    #page-about .about-mv-item p {
+        font-size: 9px;
+    }
+
+    #page-about .about-legal-section,
+    #page-about .about-service-section,
+    #page-about .about-directory-section {
+        padding: 43px 20px;
+    }
+
+    #page-about .about-section-heading,
+    #page-about .about-service-header {
+        margin-bottom: 24px;
+    }
+
+    #page-about .about-section-heading h2,
+    #page-about .about-service-header h2 {
+        font-size: 26px;
+    }
+
+    #page-about .about-legal-grid,
+    #page-about .about-service-grid,
+    #page-about .about-directory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #page-about .about-legal-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    #page-about .about-service-card {
+        padding: 19px;
+    }
+
+    #page-about .about-directory-card {
+        padding: 20px;
+    }
+
+    #page-about .about-directory-photo {
+        flex-basis: 115px;
+        width: 115px;
+        height: 150px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    #page-about .about-hero-section {
+        min-height: 340px;
+        padding: 45px 16px;
+    }
+
+    #page-about .about-hero-content h1 {
+        font-size: 33px;
+    }
+
+    #page-about .about-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    #page-about .about-profile-section {
+        padding-top: 58vw;
+    }
+
+    #page-about .about-profile-photo {
+        height: 58vw;
+    }
+
+    #page-about .about-profile-panel {
+        padding: 27px 17px 32px;
+    }
+
+    #page-about .about-panel-topline {
+        gap: 7px;
+        font-size: 6px;
+    }
+
+    #page-about .about-panel-line {
+        width: 20px;
+    }
+
+    #page-about .about-profile-heading h2 {
+        font-size: 26px;
+    }
+
+    #page-about .about-directory-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #page-about .about-directory-photo {
+        flex-basis: auto;
+        width: 145px;
+        height: 175px;
+    }
+
+    #page-about .about-directory-info {
+        width: 100%;
+    }
+
+    #page-about .about-contact-list {
+        align-items: center;
+    }
+
+    #page-about .about-contact-list a {
+        justify-content: center;
+        font-size: 9px;
+    }
+
+    #page-about .about-bottom-line p {
+        font-size: 6px;
+        letter-spacing: 0.7px;
+    }
+
+}
+
+
+/* =========================================================
+   CONTENT VISIBILITY SAFEGUARD
+========================================================= */
+
+#page-about,
+#page-about .about-hero-section,
+#page-about .about-profile-section,
+#page-about .about-legal-section,
+#page-about .about-service-section,
+#page-about .about-directory-section {
+    height: auto !important;
+    max-height: none !important;
+}
+
+#page-about .about-legal-section,
+#page-about .about-service-section,
+#page-about .about-directory-section {
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+}
