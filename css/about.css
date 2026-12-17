@@ -589,43 +589,26 @@
 }
 
 
-/* =========================================================
-   SECTION 5: DEPARTMENT DIRECTORY
-   office.jpg BACKGROUND
-========================================================= */
 
-#page-about .about-directory-section {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    padding: clamp(45px, 5vw, 70px) clamp(20px, 6%, 100px);
-    background-color: #ffffff;
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,0.88),
-            rgba(255,255,255,0.88)
-        ),
-        url("../images/office.jpg");
-    background-position: center;
-    background-size: cover;
-}
+/* LEADERSHIP PROFILES: TWO COLUMNS */
 
 #page-about .about-directory-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
     width: 100%;
-    max-width: 1050px;
+    max-width: 1150px;
     margin: 0 auto;
 }
 
 #page-about .about-directory-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 25px;
+    gap: 18px;
     width: 100%;
     min-width: 0;
-    padding: 25px;
+    padding: 28px;
     border: 1px solid #e2e7ed;
     border-radius: 14px;
     background: rgba(255,255,255,0.96);
@@ -638,12 +621,8 @@
     box-shadow: 0 13px 28px rgba(15,45,80,0.11);
 }
 
-#page-about .about-directory-card-reverse {
-    flex-direction: row-reverse;
-}
-
 #page-about .about-directory-photo {
-    flex: 0 0 150px;
+    flex: 0 0 auto;
     width: 150px;
     height: 180px;
     overflow: hidden;
@@ -661,8 +640,9 @@
 }
 
 #page-about .about-directory-info {
-    flex: 1;
+    width: 100%;
     min-width: 0;
+    text-align: center;
 }
 
 #page-about .about-directory-tag {
@@ -677,7 +657,7 @@
 #page-about .about-directory-info h3 {
     margin: 0 0 7px;
     color: var(--about-navy);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -701,6 +681,7 @@
 #page-about .about-contact-list {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 9px;
     margin-top: 15px;
 }
@@ -714,11 +695,7 @@
     font-size: 10px;
     line-height: 1.7;
     overflow-wrap: anywhere;
-    transition: color 0.2s ease;
-}
-
-#page-about .about-contact-list a:hover {
-    color: var(--about-blue);
+    text-align: left;
 }
 
 #page-about .about-contact-icon {
@@ -727,58 +704,54 @@
     font-size: 12px;
 }
 
-#page-about .about-bottom-line {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
+/* ORGANIZATIONAL CHART */
+
+#page-about .about-orgchart-section {
     width: 100%;
     max-width: 1150px;
-    margin: 38px auto 0;
+    margin: 65px auto 0;
 }
 
-#page-about .about-bottom-line span {
-    width: 50px;
-    height: 1px;
-    background: #cbd5e1;
-}
-
-#page-about .about-bottom-line p {
-    margin: 0;
-    color: #8793a3;
-    font-size: 8px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
+#page-about .about-orgchart-heading {
+    max-width: 850px;
+    margin: 0 auto 30px;
     text-align: center;
 }
 
-
-/* =========================================================
-   TABLET RESPONSIVE
-========================================================= */
-
-@media (max-width: 1050px) {
-
-    #page-about .about-profile-section {
-        min-height: 0;
-    }
-
-    #page-about .about-mv-item {
-        padding: 24px;
-    }
-
-    #page-about .about-directory-card {
-        gap: 18px;
-        padding: 22px;
-    }
-
-    #page-about .about-directory-photo {
-        flex-basis: 130px;
-        width: 130px;
-        height: 160px;
-    }
-
+#page-about .about-orgchart-heading h2 {
+    margin: 0;
+    color: var(--about-navy);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 900;
 }
+
+#page-about .about-orgchart-heading p {
+    max-width: 680px;
+    margin: 12px auto 0;
+    color: var(--about-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+#page-about .about-orgchart-image {
+    width: 100%;
+    padding: 25px;
+    border: 1px solid #e2e7ed;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 7px 22px rgba(15,45,80,0.06);
+    overflow: hidden;
+}
+
+#page-about .about-orgchart-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
 
 
 /* =========================================================
