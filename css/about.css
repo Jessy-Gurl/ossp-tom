@@ -169,6 +169,7 @@
 }
 
 
+
 /* =========================================================
    SECTION 2: MISSION AND VISION
    FULL OFFICE PHOTO WITH BLUE OVERLAY
@@ -307,19 +308,26 @@
     backdrop-filter: blur(5px);
 }
 
-#page-about .about-mv-number {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+/* MISSION AND VISION ICONS */
+
+#page-about .about-mv-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 10px;
-    background: rgba(255,255,255,0.13);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.16);
     color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: 21px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+#page-about .about-mv-item:nth-child(2) .about-mv-icon {
+    background: rgba(201,33,53,0.75);
+    border-color: rgba(255,255,255,0.3);
 }
 
 #page-about .about-mv-label {
@@ -384,6 +392,63 @@
     font-size: 11px;
     line-height: 1.8;
 }
+
+
+/* =========================================================
+   RESPONSIVE: MISSION AND VISION
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #page-about .about-profile-section {
+        min-height: auto;
+        padding: 55px 22px;
+    }
+
+    #page-about .about-panel-topline {
+        flex-wrap: wrap;
+        font-size: 7px;
+        gap: 8px;
+    }
+
+    #page-about .about-profile-heading {
+        margin-bottom: 30px;
+    }
+
+    #page-about .about-mission-vision {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #page-about .about-mv-item {
+        min-height: auto;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    #page-about .about-profile-section {
+        padding: 45px 16px;
+    }
+
+    #page-about .about-mv-item {
+        gap: 13px;
+        padding: 20px;
+    }
+
+    #page-about .about-mv-icon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    #page-about .about-mv-item h3 {
+        font-size: 17px;
+    }
+}
+
 
 
 /* =========================================================
