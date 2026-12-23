@@ -1,0 +1,564 @@
+
+/* =========================================================
+   OSSP-TOM: ANNOUNCEMENTS
+   Design reference: Legislative Information
+========================================================= */
+
+#page-announcements {
+    --ann-navy: #073878;
+    --ann-blue: #075ca8;
+    --ann-red: #c92135;
+    --ann-gold: #d5a83b;
+    --ann-text: #24384e;
+    --ann-muted: #718096;
+    --ann-border: #e3e9f0;
+
+    width: 100%;
+    color: var(--ann-text);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+#page-announcements *,
+#page-announcements *::before,
+#page-announcements *::after {
+    box-sizing: border-box;
+}
+
+#page-announcements img {
+    max-width: 100%;
+}
+
+#page-announcements h1,
+#page-announcements h2,
+#page-announcements h3,
+#page-announcements p {
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================================
+   1. ANNOUNCEMENTS HERO
+   Background photo: images/sec.jpg
+========================================================= */
+
+#page-announcements .announcements-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 390px;
+    padding: 80px clamp(24px, 7vw, 100px);
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(3, 29, 68, .94) 0%,
+            rgba(5, 59, 125, .83) 55%,
+            rgba(5, 59, 125, .55) 100%
+        ),
+        url("../images/sec.jpg") center/cover no-repeat;
+}
+
+#page-announcements .announcements-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(201, 33, 53, .27),
+            transparent 38%
+        );
+}
+
+#page-announcements .announcements-hero-overlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 230px;
+}
+
+#page-announcements .announcements-hero-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#page-announcements .announcements-subtitle {
+    display: block;
+    margin-bottom: 13px;
+    color: #f0c6cc;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+#page-announcements .announcements-hero h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(34px, 5vw, 57px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: .5px;
+}
+
+#page-announcements .announcements-hero p {
+    max-width: 690px;
+    margin: 20px 0 0;
+    color: rgba(255, 255, 255, .86);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   SHARED SECTION HEADING
+========================================================= */
+
+#page-announcements .announcements-section-heading {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+#page-announcements .announcements-label {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--ann-red);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+#page-announcements .announcements-section-heading h2 {
+    margin: 0;
+    color: var(--ann-navy);
+    font-size: clamp(26px, 3vw, 37px);
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+
+/* =========================================================
+   2. EVENTS SECTION
+   Background photo: images/legis.jpg
+
+   Light photographic treatment, similar to the
+   Legislative Database section.
+========================================================= */
+
+#page-announcements .announcements-events {
+    position: relative;
+    isolation: isolate;
+    min-height: 320px;
+    padding: 75px clamp(20px, 5vw, 70px);
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(244, 248, 253, .94),
+            rgba(244, 248, 253, .94)
+        ),
+        url("../images/legis.jpg") center/cover no-repeat;
+}
+
+#page-announcements .announcements-events::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(255, 255, 255, .18);
+}
+
+#page-announcements .announcements-events .announcements-section-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 170px;
+}
+
+#page-announcements .announcements-events-content {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 80px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   2.1. EVENTS EMPTY STATE
+   No upcoming events message
+========================================================= */
+
+#page-announcements .announcements-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border: 1px solid rgba(7, 56, 120, .10);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .88);
+    box-shadow: 0 10px 30px rgba(15, 45, 80, .06);
+}
+
+#page-announcements .announcements-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    margin-bottom: 17px;
+
+    border-radius: 15px;
+    background: #eaf1fb;
+    color: var(--ann-blue);
+
+    font-size: 27px;
+}
+
+#page-announcements .announcements-empty-state h3 {
+    margin: 0 0 10px;
+    color: var(--ann-navy);
+
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+#page-announcements .announcements-empty-state p {
+    max-width: 480px;
+    margin: 0;
+
+    color: var(--ann-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+#page-announcements .announcements-empty-note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 17px;
+
+    color: var(--ann-blue);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+#page-announcements .announcements-empty-note i {
+    color: var(--ann-red);
+}
+
+
+/* =========================================================
+   3. ACHIEVEMENTS SECTION
+   Background photo: images/sec.jpg
+
+   Deep blue silhouette effect, similar to the
+   Legislative Explore section.
+========================================================= */
+
+#page-announcements .announcements-achievements {
+    position: relative;
+    isolation: isolate;
+    min-height: 580px;
+    padding: 85px clamp(20px, 5vw, 70px);
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(3, 35, 83, .90),
+            rgba(5, 59, 125, .88)
+        ),
+        url("../images/sec.jpg") center/cover no-repeat;
+}
+
+#page-announcements .announcements-achievements::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(201, 33, 53, .22),
+            transparent 35%
+        );
+}
+
+#page-announcements .announcements-achievements
+.announcements-section-overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 400px;
+}
+
+#page-announcements .announcements-achievements
+.announcements-label {
+    color: #f0c6cc;
+}
+
+#page-announcements .announcements-achievements
+.announcements-section-heading h2 {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   4. ACHIEVEMENT CARD
+========================================================= */
+
+#page-announcements .achievement-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(280px, .9fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 38px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 12px 38px rgba(15, 45, 80, .16);
+
+    transition: .25s ease;
+}
+
+#page-announcements .achievement-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .20);
+}
+
+
+/* AWARD IMAGE */
+
+#page-announcements .achievement-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+}
+
+#page-announcements .achievement-image img {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: 380px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+}
+
+
+/* ACHIEVEMENT DETAILS */
+
+#page-announcements .achievement-details {
+    width: 100%;
+    min-width: 0;
+}
+
+#page-announcements .achievement-category {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--ann-red);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.7;
+}
+
+#page-announcements .achievement-details h3 {
+    margin: 0;
+    color: var(--ann-navy);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+#page-announcements .achievement-details p {
+    margin: 17px 0 0;
+    color: var(--ann-muted);
+    font-size: 11px;
+    line-height: 1.95;
+    text-align: justify;
+}
+
+
+/* =========================================================
+   5. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 950px) {
+
+    #page-announcements .achievement-card {
+        grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+        gap: 25px;
+        padding: 25px;
+    }
+
+    #page-announcements .achievement-image img {
+        height: 320px;
+    }
+}
+
+
+/* =========================================================
+   6. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #page-announcements .announcements-hero {
+        min-height: 350px;
+        padding: 65px 22px;
+    }
+
+    #page-announcements .announcements-hero-overlay {
+        min-height: 220px;
+    }
+
+    #page-announcements .announcements-hero p {
+        font-size: 11px;
+    }
+
+    #page-announcements .announcements-events,
+    #page-announcements .announcements-achievements {
+        padding: 60px 18px;
+    }
+
+    #page-announcements .announcements-events {
+        min-height: 270px;
+    }
+
+    #page-announcements .announcements-achievements {
+        min-height: auto;
+    }
+
+    #page-announcements .achievement-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px;
+    }
+
+    #page-announcements .achievement-image img {
+        max-width: 450px;
+        height: 300px;
+    }
+
+    #page-announcements .achievement-details h3 {
+        font-size: 24px;
+    }
+
+    #page-announcements .achievement-details p {
+        font-size: 11px;
+        text-align: left;
+    }
+
+    #page-announcements .announcements-empty-state {
+        padding: 30px 22px;
+    }
+}
+
+
+/* =========================================================
+   7. SMALL PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    #page-announcements .announcements-hero {
+        min-height: 300px;
+        padding: 55px 20px;
+    }
+
+    #page-announcements .announcements-hero h1 {
+        font-size: 32px;
+    }
+
+    #page-announcements .announcements-subtitle {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    #page-announcements .announcements-hero p {
+        font-size: 10px;
+    }
+
+    #page-announcements .announcements-section-heading {
+        margin-bottom: 28px;
+    }
+
+    #page-announcements .announcements-events,
+    #page-announcements .announcements-achievements {
+        padding: 48px 16px;
+    }
+
+    #page-announcements .achievement-card {
+        padding: 18px;
+        gap: 18px;
+    }
+
+    #page-announcements .achievement-image img {
+        height: 240px;
+    }
+
+    #page-announcements .achievement-details h3 {
+        font-size: 21px;
+    }
+
+    #page-announcements .achievement-details p {
+        font-size: 10px;
+        line-height: 1.85;
+    }
+
+    #page-announcements .announcements-empty-state {
+        padding: 28px 18px;
+    }
+
+    #page-announcements .announcements-empty-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 24px;
+    }
+
+    #page-announcements .announcements-empty-state h3 {
+        font-size: 17px;
+    }
+
+    #page-announcements .announcements-empty-state p {
+        font-size: 10px;
+    }
+
+    #page-announcements .announcements-empty-note {
+        font-size: 8px;
+    }
+}
