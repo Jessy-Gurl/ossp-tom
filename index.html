@@ -99,8 +99,6 @@
             <a class="nav-link" data-page="about" href="#">ABOUT OSSP</a>
           </li>
 
-          
-
           <li class="nav-item dropdown">
             <button aria-expanded="false" class="dropdown-button" type="button">
               ONLINE SERVICES
@@ -111,7 +109,7 @@
                 <a class="nav-link" data-page="legislative" href="#">
                   LEGISLATIVE RECORDS
                 </a>
-             </li>
+              </li>
 
               <li>
                 <a class="nav-link" data-page="services" href="#">
@@ -244,6 +242,27 @@
 
     <!-- FLOATING OSSPEYA CHATBOT -->
     <div class="chatbot-widget" id="chatbotWidget">
+
+      <!-- OSSPEYA GREETING BUBBLE -->
+      <div
+        class="chatbot-greeting"
+        id="chatbotGreeting"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="greeting-dot"></span>
+        <span class="greeting-text">HI, I AM EYA! NEED ASSISTANCE?</span>
+        <button
+          type="button"
+          class="greeting-close"
+          id="greetingClose"
+          aria-label="Dismiss greeting"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- CHATBOT TOGGLE BUTTON -->
       <button
         aria-expanded="false"
         aria-label="Open OSSPEYA chatbot"
@@ -258,6 +277,7 @@
         />
       </button>
 
+      <!-- CHATBOT WINDOW -->
       <section
         aria-hidden="true"
         aria-label="Ask OSSP chatbot"
@@ -310,5 +330,6 @@
     <!-- JAVASCRIPT -->
     <script src="js/index.js"></script>
     <script src="js/home.js"></script>
+    <script src="js/legislative.js"></script>
   </body>
 </html>

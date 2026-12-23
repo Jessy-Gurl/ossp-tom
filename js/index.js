@@ -1,3 +1,4 @@
+
 /* =========================================================
    OSSP-TOM WEBSITE
    MAIN JAVASCRIPT
@@ -340,6 +341,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         event.preventDefault();
 
+        /* Close dropdowns immediately when a submenu is selected */
+        closeAllDropdowns();
+
         loadPage(page, true);
     });
 
@@ -407,7 +411,6 @@ document.addEventListener("DOMContentLoaded", function () {
             closeAllDropdowns();
             closeMobileMenu();
             closeChatbot();
-
         }
     });
 
@@ -821,9 +824,91 @@ document.addEventListener("DOMContentLoaded", function () {
     const chatbotMessages = document.getElementById("chatbotMessages");
 
 
+    /* =====================================================
+       OSSPEYA GREETING BUBBLE
+       SHOW EVERY 5 SECONDS
+    ====================================================== */
+
+    const chatbotGreeting = document.getElementById("chatbotGreeting");
+
+    const greetingClose = document.getElementById("greetingClose");
+
+    let greetingTimer = null;
+    let greetingHideTimer = null;
+    let greetingDismissed = false;
+
+    function hideGreeting() {
+
+        if (!chatbotGreeting) return;
+
+        chatbotGreeting.classList.remove("show");
+
+        if (greetingHideTimer) {
+            clearTimeout(greetingHideTimer);
+            greetingHideTimer = null;
+        }
+    }
+
+    function showGreeting() {
+
+        if (
+            !chatbotGreeting ||
+            !chatbotWidget ||
+            chatbotWidget.classList.contains("open") ||
+            greetingDismissed
+        ) {
+            return;
+        }
+
+        chatbotGreeting.classList.add("show");
+
+        if (greetingHideTimer) {
+            clearTimeout(greetingHideTimer);
+        }
+
+        /* Hide the greeting after 3.5 seconds */
+        greetingHideTimer = setTimeout(function () {
+            hideGreeting();
+        }, 3500);
+    }
+
+    /* Show the first greeting shortly after page load */
+    if (chatbotGreeting) {
+
+        setTimeout(showGreeting, 1000);
+
+        /* Repeat the greeting every 10 seconds */
+        greetingTimer = setInterval(function () {
+            showGreeting();
+        }, 10000);
+    }
+
+    /* Dismiss greeting for the current page visit */
+    if (greetingClose) {
+
+        greetingClose.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            greetingDismissed = true;
+
+            hideGreeting();
+
+            if (greetingTimer) {
+                clearInterval(greetingTimer);
+                greetingTimer = null;
+            }
+        });
+    }
+
+
     function openChatbot() {
 
         if (!chatbotWidget || !chatbotPanel) return;
+
+        /* Hide OSSPEYA greeting when chatbot is opened */
+        hideGreeting();
 
         chatbotWidget.classList.add("open");
 
@@ -1116,6 +1201,8 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("OSSP-TOM UI initialized.");
 
     console.log("Dynamic page content loading enabled.");
+
+    console.log("OSSPEYA greeting enabled.");
 
     console.log("Run this website using Live Server or another local web server.");
 
